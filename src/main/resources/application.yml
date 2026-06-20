@@ -1,0 +1,47 @@
+# =============================================
+# 校园二手交易平台 - 配置文件
+# =============================================
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: campus-trade
+
+  # H2 内存数据库（开发阶段临时使用，后面会换成 MySQL）
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:campus_trade;MODE=MYSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+
+  # H2 自带 Web 控制台，方便调试时查看数据
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # 启动时自动执行 SQL 脚本建表
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  configuration:
+    # 下划线转驼峰：数据库字段 user_name → Java 属性 userName
+    map-underscore-to-camel-case: true
+    # 控制台打印 SQL，开发时很实用
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  # 实体类所在包
+  type-aliases-package: com.campustrade.entity
+  # Mapper XML 文件位置
+  mapper-locations: classpath:mapper/*.xml
+
+# 日志级别
+logging:
+  level:
+    com.campustrade: debug
